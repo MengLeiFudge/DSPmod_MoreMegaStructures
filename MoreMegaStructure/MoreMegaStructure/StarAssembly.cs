@@ -711,7 +711,7 @@ namespace MoreMegaStructure
                     timeSpend[starIndex][i] *= matrixTimeSpendRatio;
             }
             MmsStats.RefreshItems(starIndex);
-            if (!Multiplayer.IsClient && GameMain.data.dysonSpheres[starIndex] != null)
+            if (!Multiplayer.IsClient && GameMain.data?.dysonSpheres != null && starIndex < GameMain.data.dysonSpheres.Length && GameMain.data.dysonSpheres[starIndex] != null)
                 CheckSpecializeState(GameMain.data.dysonSpheres[starIndex], true);
         }
 
@@ -733,9 +733,9 @@ namespace MoreMegaStructure
             div = Utils.Limit(div, 1, 12);
             UpdateSpecializeState(__instance, div);
             //Utils.Log("internal updating " + __instance.starData.displayName);
-            if (!MmsStats.TryGet(starIndex, out var stat)) return;
-            int[] productRegister = stat.productRegister;
-            int[] consumeRegister = stat.consumeRegister;
+            MmsStats.TryGet(starIndex, out var stat);
+            int[] productRegister = stat?.productRegister;
+            int[] consumeRegister = stat?.consumeRegister;
             int maxSlotCount = CalcMaxSlotIndex(__instance) + 1;
             AutoSprayInStation(starIndex, ref consumeRegister);
 

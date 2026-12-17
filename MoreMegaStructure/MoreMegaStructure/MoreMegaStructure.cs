@@ -39,7 +39,7 @@ namespace MoreMegaStructure
 
         private void RegisterOptions(ModContext mod)
         {
-            var section = mod.OptionsSection("config").ForSettingsPage();
+            var section = mod.OptionsSection("config");
             IASpdFactor = section.BindDouble("InterstellarAssemblySpeedFactor", 0.2,
                 "Higher values increase output at the same power.",
                 new OptionUi(DisplayName: "MMS.Opt.IASpdFactor") { Tooltip = "MMS.Opt.IASpdFactor.Desc", CanReset = true, Order = -1 });

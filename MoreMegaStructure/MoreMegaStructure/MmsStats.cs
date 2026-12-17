@@ -29,6 +29,7 @@ namespace MoreMegaStructure
 
         internal static void Register(ModContext mod, EMegaType type, int index)
         {
+            Unregister(index);
             bool assembly = type == EMegaType.InterstellarAssembly;
             string key = MegaStructures.GetAssignedKey(index) + "." + index;
             var ids = assembly ? new List<int> { MMSProtos.IntegratedComponentId } : null;
